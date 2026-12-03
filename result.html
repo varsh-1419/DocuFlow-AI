@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formatting Completed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container" style="text-align:center;">
+
+    <h1>🎉 Document Formatted Successfully!</h1>
+
+    <p>Your Word document is ready.</p>
+
+    <div class="banner">
+        <h2>✅ Success!</h2>
+        <p>Your document formatting is completed.</p>
+    </div>
+
+    <div style="background:#e8fff1; padding:20px; border-radius:12px;">
+
+        <h3>📄 Document Details</h3>
+
+        <p>File: {{ filename }}</p>
+
+        <h3>🖼️ Images Inserted</h3>
+
+        <p>{{ image_count }} new image(s) added successfully.</p>
+
+    </div>
+
+    <a href="{{ url_for('download', filename=filename) }}"
+       style="text-decoration:none;">
+        <button type="button">⬇ Download Corrected Document</button>
+    </a>
+
+    <a href="/" style="text-decoration:none;">
+        <button type="button"
+                style="background:linear-gradient(135deg,#20bf6b,#0b8f63);">
+            🏠 Back to Home
+        </button>
+    </a>
+
+</div>
+
+</body>
+</html>

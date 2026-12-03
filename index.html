@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111a3b">
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<title>DocuFlow AI | Smart Document Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--navy:#111a3b;--navy2:#1b2855;--blue:#5865f2;--cyan:#35c6e8;--purple:#9272f5;--ink:#20294a;--muted:#77809c;--line:#e7eaf5;--bg:#f5f7ff;--white:#fff;--shadow:0 14px 40px rgba(34,48,104,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',Arial,sans-serif;color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:258px;flex-shrink:0;background:linear-gradient(180deg,#121d45,#101832);color:white;padding:27px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 30px}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}.brand strong{font:800 17px Manrope,sans-serif;display:block}.brand small{color:#9da9d0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.nav-label{font-size:10px;letter-spacing:2px;color:#8290bb;font-weight:700;padding:14px 12px 8px}.nav a{display:flex;align-items:center;gap:13px;text-decoration:none;color:#c6cee8;padding:13px 14px;border-radius:12px;margin:5px 0;font-weight:600;transition:.2s}.nav a:hover,.nav a.active{background:linear-gradient(100deg,#5865f2,#8068ed);color:white;box-shadow:0 8px 20px #11152f66}.nav .ico{width:22px;text-align:center;font-size:18px}.side-bottom{margin-top:auto;background:#ffffff0d;border:1px solid #ffffff18;border-radius:15px;padding:15px;color:#c7d0ec;font-size:12px;line-height:1.6}.side-bottom b{display:block;color:white;font-size:13px;margin-bottom:4px}
+.main{flex:1;min-width:0;padding:28px clamp(18px,3vw,42px) 36px;max-width:1600px;margin:0 auto;width:100%}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.status{display:inline-flex;align-items:center;gap:8px;background:#e8fbf3;color:#17865e;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#25c58a;box-shadow:0 0 0 4px #25c58a22}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 38px;color:white;background:linear-gradient(112deg,#263b9a 0%,#5865e9 48%,#8866e9 100%);box-shadow:0 18px 42px #5364d533;margin-bottom:22px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}.hero:before{width:260px;height:260px;right:7%;top:-150px}.hero:after{width:180px;height:180px;right:28%;bottom:-135px}.hero-content{position:relative;z-index:1;max-width:780px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#dce3ff}.hero h1{font:800 clamp(25px,3vw,36px) Manrope,sans-serif;line-height:1.2;margin:12px 0}.hero p{color:#e7eaff;margin:0;line-height:1.7;max-width:650px}.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.hero-tags span{font-size:11px;background:#ffffff20;border:1px solid #ffffff30;padding:7px 11px;border-radius:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:16px 18px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow)}.stat-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#eef0ff}.stat:nth-child(2) .stat-icon{background:#e7faff}.stat:nth-child(3) .stat-icon{background:#f3edff}.stat b{display:block;font:800 18px Manrope}.stat small{color:var(--muted);font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 13px}.section-head h2{font:800 19px Manrope;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:5px 0 0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow);margin-bottom:16px}.panel-head{display:flex;align-items:center;gap:11px;margin-bottom:17px}.panel-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#eff0ff;font-size:18px}.panel-head h3{font:800 15px Manrope;margin:0}.panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.dropzone{border:1.7px dashed #aeb8ee;background:linear-gradient(145deg,#f7f8ff,#f2faff);border-radius:16px;padding:28px 18px;text-align:center;transition:.2s;cursor:pointer}.dropzone.drag{border-color:var(--blue);background:#edf0ff;transform:scale(1.01)}.upload-icon{width:56px;height:56px;border-radius:18px;margin:0 auto 12px;display:grid;place-items:center;background:linear-gradient(135deg,#5865f2,#35c6e8);color:white;font-size:25px;box-shadow:0 9px 20px #5865f244}.dropzone h4{margin:0 0 6px;font:800 15px Manrope}.dropzone p{margin:0;color:var(--muted);font-size:12px}.browse{display:inline-block;margin-top:13px;background:#202d68;color:white;border-radius:9px;padding:9px 15px;font-size:12px;font-weight:700}.file-name{margin-top:12px;color:#3e50bd;font-size:12px;font-weight:700;overflow-wrap:anywhere}input[type=file]{display:none}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-size:11px;font-weight:700;color:#566080;margin:0 0 7px}.field select,.field input[type=number]{width:100%;height:42px;border:1px solid #e0e4f0;border-radius:10px;padding:0 11px;background:#fbfcff;color:var(--ink);font:500 12px 'DM Sans';outline:none}.field select:focus,.field input:focus{border-color:#7881ef;box-shadow:0 0 0 3px #7881ef20}.sub-title{font:800 12px Manrope;color:#48527a;margin:19px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0f1f7;font-size:12px;color:#58617f}.toggle-row:last-child{border:0}.toggle-row input{accent-color:#5865f2;width:16px;height:16px}
+.preview-card{position:sticky;top:18px}.preview-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.preview-toolbar span{font-size:11px;color:var(--muted)}.live-pill{color:#218767!important;background:#e9fbf4;border-radius:30px;padding:6px 9px;font-weight:700}.paper{min-height:330px;border:1px solid #e4e7f1;border-radius:12px;background:linear-gradient(#fff,#fcfcff);padding:26px 23px;box-shadow:inset 0 0 0 5px #fafbff}.paper-kicker{font-size:9px;color:#8b93ae;letter-spacing:1.5px;text-transform:uppercase}.paper h2{font:800 21px Manrope;color:#29366f;margin:12px 0 8px}.paper hr{border:0;border-top:2px solid #e8eaff;margin:13px 0 19px}.paper h4{font:700 13px Manrope;margin:18px 0 7px}.paper p{font-size:11px;line-height:1.8;color:#69728d}.paper-list{padding:0;list-style:none}.paper-list li{font-size:11px;color:#59637f;padding:7px 0;border-bottom:1px solid #f0f1f7}.paper-list li:before{content:"✓";color:#21aa7a;font-weight:800;margin-right:9px}
+.action-panel{background:linear-gradient(140deg,#17234f,#293a83);color:white;border:0}.action-panel .panel-head h3{color:white}.action-panel .panel-head p{color:#c4ccef}.action-panel .panel-icon{background:#ffffff1c}.action-panel p{font-size:12px;color:#d2d9f4;line-height:1.6}.submit-btn{width:100%;border:0;border-radius:12px;padding:14px 16px;background:linear-gradient(100deg,#5e70ff,#9270f4);color:white;font:800 13px Manrope;cursor:pointer;box-shadow:0 10px 22px #5865f244;transition:.2s}.submit-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.submit-btn:disabled{opacity:.7;cursor:wait;transform:none}.hint{font-size:10px;color:#aeb9e2;text-align:center;margin:10px 0 0}.footer{text-align:center;color:#929ab2;font-size:11px;padding:18px}
+@media(max-width:1050px){.sidebar{width:220px}.workspace{grid-template-columns:1fr}.preview-card{position:static}}
+@media(max-width:760px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:15px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.nav-label,.side-bottom{display:none}.nav a{white-space:nowrap;margin:0;padding:10px 12px;font-size:12px}.main{padding:18px 13px}.hero{padding:25px 22px}.stats{gap:8px}.stat{padding:12px 9px;gap:8px}.stat-icon{width:34px;height:34px}.stat b{font-size:15px}.stat small{font-size:9px}.form-grid{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><img src="{{ url_for('static', filename='app_logo.png') }}" alt="Logo"><div><strong>DocuFlow AI</strong><small>Smart document studio</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="/"><span class="ico">⌂</span>Dashboard</a>
+    <a href="#format-settings"><span class="ico">⚙</span>Format settings</a>
+    <a href="{{ url_for('about') }}"><span class="ico">ⓘ</span>About project</a>
+    <a href="/help"><span class="ico">?</span>Help centre</a>
+  </nav>
+  <div class="side-bottom"><b>✦ Make every page presentation-ready</b>Upload a Word document, apply consistent formatting and download the corrected copy.</div>
+</aside>
+<main class="main">
+  <div class="topline"><div class="crumb">Workspace&nbsp; / &nbsp;<b>Document formatter</b></div><div class="status"><span class="dot"></span> Formatting studio ready</div></div>
+  <header class="hero"><div class="hero-content">
+    <div class="eyebrow">✦ Intelligent document workflow</div>
+    <h1>Give every document<br>a polished, professional finish.</h1>
+    <p>Standardize layouts, refine typography and organize document elements in one simple workspace. Upload your Word file and choose the formatting rules you need.</p>
+    <div class="hero-tags"><span>DOCX support</span><span>Automatic formatting</span><span>Custom layout</span><span>Quick download</span></div>
+  </div></header>
+  <section class="stats">
+    <div class="stat"><div class="stat-icon">📄</div><div><b>DOCX</b><small>Word document input</small></div></div>
+    <div class="stat"><div class="stat-icon">✦</div><div><b>One workflow</b><small>Format and customize</small></div></div>
+    <div class="stat"><div class="stat-icon">⬇</div><div><b>Ready to save</b><small>Download corrected copy</small></div></div>
+  </section>
+  <div class="section-head"><div><h2>Document workspace</h2><p>Upload your file and configure the formatting options.</p></div></div>
+  <form action="/upload" method="POST" enctype="multipart/form-data" id="formatForm">
+  <div class="workspace">
+    <div>
+      <section class="panel">
+        <div class="panel-head"><div class="panel-icon">📤</div><div><h3>Upload your document</h3><p>Choose a .docx file to begin</p></div></div>
+        <label class="dropzone" id="dropzone" for="documentInput">
+          <div class="upload-icon">↑</div><h4>Drag and drop your Word file</h4><p>or browse files from your computer</p><span class="browse">Browse document</span>
+          <div class="file-name" id="fileName">No document selected · DOCX only</div>
+        </label>
+        <input type="file" id="documentInput" name="document" accept=".docx" required>
+      </section>
+      <section class="panel" id="format-settings">
+        <div class="panel-head"><div class="panel-icon">🎨</div><div><h3>Typography & paragraph</h3><p>Set a consistent reading style</p></div></div>
+        <div class="form-grid">
+          <div class="field"><label>FONT FAMILY</label><select name="font_name" id="font_name"><option>Arial</option><option>Times New Roman</option><option>Calibri</option></select></div>
+          <div class="field"><label>BODY FONT SIZE</label><select name="font_size" id="font_size"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option></select></div>
+          <div class="field"><label>HEADING SIZE</label><select name="heading_size" id="heading_size"><option>14</option><option selected>16</option><option>18</option><option>20</option><option>24</option></select></div>
+          <div class="field"><label>TEXT ALIGNMENT</label><select name="alignment" id="alignment"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option><option value="justify" selected>Justify</option></select></div>
+          <div class="field"><label>LINE SPACING</label><select name="line_spacing" id="line_spacing"><option value="1.0">1.0</option><option value="1.5" selected>1.5</option><option value="2.0">2.0</option></select></div>
+          <div class="field"><label>PARAGRAPH SPACING (PT)</label><select name="paragraph_spacing"><option value="0">0</option><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="12">12</option></select></div>
+        </div>
+        <div class="sub-title">TABLES & LISTS</div>
+        <div class="form-grid">
+          <div class="field"><label>TABLE ALIGNMENT</label><select name="table_alignment"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></div>
+          <div class="field"><label>TABLE CELL TEXT</label><select name="cell_alignment"><option value="left" selected>Left</option><option value="center">Center</option><option value="right">Right</option><option value="justify">Justify</option></select></div>
+          <div class="field"><label>BULLET / NUMBER SPACING</label><select name="list_spacing"><option value="0">Compact</option><option value="4" selected>Normal</option><option value="8">Comfortable</option><option value="12">Wide</option></select></div>
+        </div>
+        <div class="sub-title">PAGE LAYOUT</div>
+        <div class="form-grid">
+          <div class="field"><label>PAPER SIZE</label><select name="page_size"><option value="A4" selected>A4</option><option value="Letter">Letter</option></select></div>
+          <div class="field"><label>ORIENTATION</label><select name="orientation"><option value="portrait" selected>Portrait</option><option value="landscape">Landscape</option></select></div>
+          <div class="field"><label>MARGIN PRESET</label><select name="margin_preset" id="margin_preset"><option value="normal" selected>Normal (1 inch)</option><option value="narrow">Narrow</option><option value="wide">Wide</option><option value="custom">Custom</option></select></div>
+          <div class="field"><label>TOP MARGIN (IN)</label><input type="number" name="margin_top" id="margin_top" value="1" min="0" max="3" step="0.1"></div>
+          <div class="field"><label>BOTTOM MARGIN (IN)</label><input type="number" name="margin_bottom" id="margin_bottom" value="1" min="0" max="3" step="0.1"></div>
+          <div class="field"><label>LEFT MARGIN (IN)</label><input type="number" name="margin_left" id="margin_left" value="1" min="0" max="3" step="0.1"></div>
+          <div class="field"><label>RIGHT MARGIN (IN)</label><input type="number" name="margin_right" id="margin_right" value="1" min="0" max="3" step="0.1"></div>
+        </div>
+        <div class="toggle-row"><span>➕ Add page numbers</span><input type="checkbox" name="add_page_numbers" value="yes" checked></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div class="panel-icon">🖼️</div><div><h3>Additional images</h3><p>Optional images to insert into the document</p></div></div>
+        <label class="field"><span style="font-size:11px;font-weight:700;color:#566080">SELECT IMAGE FILES (JPG / PNG)</span><input style="display:block;width:100%;margin-top:9px;font-size:12px" type="file" name="images" accept=".jpg,.jpeg,.png" multiple></label>
+      </section>
+
+      <section class="panel action-panel">
+        <div class="panel-head"><div class="panel-icon">✦</div><div><h3>Ready to format?</h3><p>Apply your chosen document settings</p></div></div>
+        <p>Your original file will be processed using the selected settings. The formatted result will be available as a separate downloadable Word document.</p>
+        <button class="submit-btn" type="submit" id="submitBtn">🚀 &nbsp; UPLOAD & FORMAT DOCUMENT</button>
+        <div id="uploadError" style="display:none;color:#ffd6d6;background:#7b2435;padding:10px;border-radius:9px;margin-top:10px;text-align:center"></div>
+        <div id="uploadProgress" style="display:none;color:#dce5ff;margin-top:10px;text-align:center">⏳ Uploading and formatting your document. Please wait...</div>
+        <div class="hint">Please keep this page open while the document is processing.</div>
+      </section>
+    </div>
+    <div>
+      <section class="panel preview-card">
+        <div class="panel-head"><div class="panel-icon">👁️</div><div><h3>Live style preview</h3><p>Sample preview of selected typography</p></div></div>
+        <div class="preview-toolbar"><span>DOCUMENT SAMPLE</span><span class="live-pill">● LIVE PREVIEW</span></div>
+        <div class="paper" id="paperPreview">
+          <div class="paper-kicker">DOCUMENT FORMATTING SYSTEM</div>
+          <h2 id="previewHeading">A better document starts here</h2><hr>
+          <h4>Project overview</h4>
+          <p id="previewText">This sample shows how your selected font, text size and alignment may look. The actual result is generated from the Word document you upload.</p>
+          <h4>Formatting checklist</h4>
+          <ul class="paper-list"><li>Consistent font and heading hierarchy</li><li>Readable paragraph spacing</li><li>Organized tables and page layout</li></ul>
+        </div>
+        <div class="sub-title">CURRENT SETTINGS</div>
+        <div class="toggle-row"><span>Font family</span><b id="summaryFont">Arial</b></div>
+        <div class="toggle-row"><span>Body text</span><b id="summarySize">12 pt</b></div>
+        <div class="toggle-row"><span>Heading</span><b id="summaryHeading">16 pt</b></div>
+        <div class="toggle-row"><span>Alignment</span><b id="summaryAlign">Justify</b></div>
+      </section>
+    </div>
+  </div>
+  </form>
+  <footer class="footer">DocuFlow AI · Automated Document Alignment and Formatting Correction System</footer>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const form=$('formatForm'),input=$('documentInput'),drop=$('dropzone');
+function showFile(file){$('fileName').textContent=file?file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB':'No document selected · DOCX only';}
+input.addEventListener('change',()=>showFile(input.files[0]));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer.files.length){input.files=e.dataTransfer.files;showFile(input.files[0]);}});
+function updatePreview(){
+ const f=$('font_name').value,s=$('font_size').value,h=$('heading_size').value,a=$('alignment').value;
+ $('previewText').style.fontFamily=f;$('previewText').style.fontSize=(Number(s)-1)+'px';$('previewText').style.textAlign=a;
+ $('previewHeading').style.fontFamily=f;$('previewHeading').style.fontSize=(Number(h)+3)+'px';
+ $('summaryFont').textContent=f;$('summarySize').textContent=s+' pt';$('summaryHeading').textContent=h+' pt';$('summaryAlign').textContent=a.charAt(0).toUpperCase()+a.slice(1);
+}
+['font_name','font_size','heading_size','alignment'].forEach(id=>$(id).addEventListener('change',updatePreview));
+$('margin_preset').addEventListener('change',e=>{
+ const vals={normal:1,narrow:.5,wide:1.5};if(vals[e.target.value]!==undefined){['margin_top','margin_bottom','margin_left','margin_right'].forEach(id=>$(id).value=vals[e.target.value]);}
+});
+form.addEventListener('submit',event=>{
+ const error=$('uploadError'),progress=$('uploadProgress'),button=$('submitBtn');
+ error.style.display='none';
+ if(!input.files.length){event.preventDefault();error.textContent='Please select a Word document first!';error.style.display='block';return;}
+ if(!input.files[0].name.toLowerCase().endsWith('.docx')){event.preventDefault();error.textContent='Please select a valid DOCX file.';error.style.display='block';return;}
+ button.disabled=true;button.textContent='⏳ PROCESSING DOCUMENT...';progress.style.display='block';
+});
+updatePreview();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/static/service-worker.js').catch(()=>{}));}
+</script>
+</body>
+</html>
